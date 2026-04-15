@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
 ---
 <Base title="Get Involved — Freshman Impact" description="Donate, volunteer, or partner with Freshman Impact to support South Dakota students.">
   <section class="page-hero">
@@ -15,7 +16,7 @@ import Base from '../layouts/Base.astro';
       <div>
         <h2>Donate</h2>
         <p>Recurring monthly gifts are the single most valuable thing a supporter can do. They let us plan whole school years instead of scrambling for each event.</p>
-        <a href="/donate" class="btn btn-primary">Give now</a>
+        <a href={url('/donate')} class="btn btn-primary">Give now</a>
       </div>
       <div class="card">
         <p class="eyebrow">Where your money goes</p>

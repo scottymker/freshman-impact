@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 const pillars = [
   {
     eyebrow: 'In the schools',
@@ -27,7 +28,7 @@ const pillars = [
   <div class="container">
     <div class="section-heading">
       <h2 id="what-heading">What we do</h2>
-      <a href="/our-work" class="section-link">All programs &rarr;</a>
+      <a href={url('/our-work')} class="section-link">All programs &rarr;</a>
     </div>
     <div class="grid grid-3">
       {pillars.map(p => (
@@ -35,7 +36,7 @@ const pillars = [
           <p class="eyebrow">{p.eyebrow}</p>
           <h3 set:html={p.title}></h3>
           <p set:html={p.body}></p>
-          <a href={p.href} class="pillar-link">{p.cta} <span aria-hidden="true">&rarr;</span></a>
+          <a href={url(p.href.split('#')[0]) + (p.href.includes('#') ? '#' + p.href.split('#')[1] : '')} class="pillar-link">{p.cta} <span aria-hidden="true">&rarr;</span></a>
         </article>
       ))}
     </div>

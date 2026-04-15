@@ -1,12 +1,13 @@
 ---
 import { getCollection } from 'astro:content';
+import { url } from '../lib/url';
 const schools = (await getCollection('schools')).sort((a, b) => a.data.order - b.data.order);
 ---
 <section class="map-sec" aria-labelledby="map-heading">
   <div class="container">
     <div class="section-heading">
       <h2 id="map-heading">Where we serve</h2>
-      <a href="/our-work#schools" class="section-link">All partner schools &rarr;</a>
+      <a href={url('/our-work') + '#schools'} class="section-link">All partner schools &rarr;</a>
     </div>
 
     <div class="map-grid">

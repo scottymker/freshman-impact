@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { url } from '../lib/url';
 const stories = await getCollection('stories');
 const featured = stories.find(s => s.data.featured) ?? stories[0];
 ---
@@ -21,7 +22,7 @@ const featured = stories.find(s => s.data.featured) ?? stories[0];
           <strong>{featured.data.name}</strong><br />
           <span>{featured.data.role}</span>
         </p>
-        <a href="/impact" class="btn btn-ghost">Read more stories</a>
+        <a href={url('/impact')} class="btn btn-ghost">Read more stories</a>
       </div>
     </div>
   </section>

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ImpactStrip from '../components/ImpactStrip.astro';
 import { getCollection } from 'astro:content';
+import { url } from '../lib/url';
 const stories = (await getCollection('stories')).sort(
   (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
 );
@@ -32,7 +33,7 @@ const stories = (await getCollection('stories')).sort(
           </article>
         ))}
       </div>
-      <p class="placeholder-note">Stories and Rick's Corner posts are managed via the Decap CMS at <a href="/admin/">/admin/</a>. Add more entries in <code>src/content/stories/</code>.</p>
+      <p class="placeholder-note">Stories and Rick's Corner posts are managed via the Decap CMS at <a href={url('/admin/')}>/admin/</a>. Add more entries in <code>src/content/stories/</code>.</p>
     </div>
   </section>
 </Base>

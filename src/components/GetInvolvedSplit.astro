@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 const actions = [
   {
     title: 'Donate',
@@ -33,7 +34,7 @@ const actions = [
         <div class={`gi-card gi-${a.variant}`}>
           <h3>{a.title}</h3>
           <p>{a.body}</p>
-          <a href={a.href} class="gi-link">{a.cta} <span aria-hidden="true">&rarr;</span></a>
+          <a href={url(a.href.split('#')[0]) + (a.href.includes('#') ? '#' + a.href.split('#')[1] : '')} class="gi-link">{a.cta} <span aria-hidden="true">&rarr;</span></a>
         </div>
       ))}
     </div>

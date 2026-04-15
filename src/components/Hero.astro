@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 ---
 <section class="hero">
   <div class="container hero-grid">
@@ -10,8 +11,8 @@
         rural South Dakota high schools &mdash; the places national nonprofits don't reach.
       </p>
       <div class="hero-ctas">
-        <a href="/donate" class="btn btn-primary">Donate <span aria-hidden="true">&rarr;</span></a>
-        <a href="/get-involved#schools" class="btn btn-ghost">Bring this to my school</a>
+        <a href={url('/donate')} class="btn btn-primary">Donate <span aria-hidden="true">&rarr;</span></a>
+        <a href={url('/get-involved') + '#schools'} class="btn btn-ghost">Bring this to my school</a>
       </div>
     </div>
 

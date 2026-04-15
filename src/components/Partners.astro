@@ -1,11 +1,12 @@
 ---
+import { url } from '../lib/url';
 const placeholderPartners = Array.from({ length: 8 }, (_, i) => `Partner ${i + 1}`);
 ---
 <section class="partners" aria-labelledby="partners-heading">
   <div class="container">
     <div class="section-heading">
       <h2 id="partners-heading">Partners &amp; sponsors</h2>
-      <a href="/get-involved#partner" class="section-link">Become one &rarr;</a>
+      <a href={url('/get-involved') + '#partner'} class="section-link">Become one &rarr;</a>
     </div>
     <ul class="partner-grid">
       {placeholderPartners.map(p => (
