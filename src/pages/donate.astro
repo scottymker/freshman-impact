@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Donate — Freshman Impact" description="Support Freshman Impact's work in South Dakota schools. Monthly and one-time gifts accepted.">
+  <section class="donate">
+    <div class="container container-narrow">
+      <p class="eyebrow">Donate</p>
+      <h1>Five bucks a month keeps the <em>ripples</em> going.</h1>
+      <p class="lead">Recurring gifts are how we plan whole school years instead of scrambling event to event. Every dollar stays in South Dakota.</p>
+
+      <div class="donation-embed">
+        <p><strong>Donation form placeholder.</strong></p>
+        <p>Recommended: embed a Stripe Payment Link, Donorbox, or Give Butter widget here. No backend needed &mdash; both work on static sites.</p>
+        <p>Example steps to wire Stripe:</p>
+        <ol>
+          <li>Create a Stripe Payment Link (one-time + recurring) in your Stripe dashboard.</li>
+          <li>Copy the hosted URL, e.g. <code>https://donate.stripe.com/abc123</code>.</li>
+          <li>Replace the button below with a direct link, or embed via <code>&lt;stripe-buy-button&gt;</code> web component.</li>
+        </ol>
+        <a href="#" class="btn btn-primary btn-lg">Give $25 (placeholder)</a>
+      </div>
+
+      <div class="trust">
+        <h3>Giving safely</h3>
+        <ul>
+          <li>Freshman Impact / C.O.R.E. Inc. is a registered 501(c)(3). Donations are tax-deductible to the extent allowed by law.</li>
+          <li>EIN: 00-0000000 (placeholder)</li>
+          <li>Payment processing handled by Stripe &mdash; we never see your card number.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .donate {
+    background: linear-gradient(180deg, #faf7f2 0%, #f2ece1 100%);
+    min-height: 70vh;
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+  .donate h1 em { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--color-secondary); }
+  .donation-embed {
+    margin-top: 2.5rem;
+    padding: 2rem;
+    background: #fff;
+    border: 2px dashed var(--color-accent);
+    border-radius: var(--radius);
+  }
+  .donation-embed code {
+    background: var(--color-bg-alt);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+  }
+  .btn-lg { padding: 1rem 1.75rem; font-size: 1.05rem; margin-top: 1rem; }
+  .trust {
+    margin-top: 2.5rem;
+    padding: 1.5rem;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+  }
+  .trust h3 { margin-top: 0; }
+  .trust ul { padding-left: 1.2rem; margin: 0; }
+</style>

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "students",
+    "label": "Freshmen reached",
+    "value": "0",
+    "suffix": "+",
+    "note": "Placeholder — update during discovery."
+  },
+  {
+    "id": "schools",
+    "label": "Partner schools",
+    "value": "11",
+    "note": "Update as new schools join."
+  },
+  {
+    "id": "years",
+    "label": "Years of impact",
+    "value": "0",
+    "suffix": "+",
+    "note": "Placeholder — update with founding year."
+  }
+]

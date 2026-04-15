@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Get Involved — Freshman Impact" description="Donate, volunteer, or partner with Freshman Impact to support South Dakota students.">
+  <section class="page-hero">
+    <div class="container container-narrow">
+      <p class="eyebrow">Get Involved</p>
+      <h1>Every ripple starts with <em>one person</em>.</h1>
+      <p class="lead">Whether you have five dollars, five hours, or a company ready to sponsor a whole school year &mdash; there is a role for you here.</p>
+    </div>
+  </section>
+
+  <section id="donate">
+    <div class="container grid grid-2">
+      <div>
+        <h2>Donate</h2>
+        <p>Recurring monthly gifts are the single most valuable thing a supporter can do. They let us plan whole school years instead of scrambling for each event.</p>
+        <a href="/donate" class="btn btn-primary">Give now</a>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Where your money goes</p>
+        <ul class="value-list">
+          <li><strong>$25</strong> &mdash; materials for one classroom session</li>
+          <li><strong>$100</strong> &mdash; travel to a rural school visit</li>
+          <li><strong>$500</strong> &mdash; one full day of programming at a partner school</li>
+          <li><strong>$5,000</strong> &mdash; a full school-year partnership</li>
+        </ul>
+        <p class="foot-note">Placeholder tiers &mdash; Rick should confirm real numbers.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="volunteer">
+    <div class="container grid grid-2">
+      <div class="card">
+        <h3>Event volunteer</h3>
+        <p>Help run raffles, 5Ks, and community fundraisers. No experience needed.</p>
+      </div>
+      <div class="card">
+        <h3>Travel support</h3>
+        <p>Driving, logistics, and setup help for rural school visits.</p>
+      </div>
+    </div>
+    <div class="container" style="margin-top:2rem; text-align:center;">
+      <a href="#contact-form" class="btn btn-ghost">Volunteer signup form &rarr;</a>
+    </div>
+  </section>
+
+  <section id="partner">
+    <div class="container container-narrow">
+      <h2>Partner with us</h2>
+      <p class="lead">Businesses, churches, and community organizations can sponsor a school year, underwrite an event, or match employee giving. We will build something that fits you.</p>
+      <a href="#contact-form" class="btn btn-dark">Start a conversation</a>
+    </div>
+  </section>
+
+  <section id="contact-form">
+    <div class="container container-narrow">
+      <h2>Contact us</h2>
+      <form class="contact" action="#" method="post" onsubmit="event.preventDefault(); alert('Placeholder form — wire to Formspree, Basin, or a self-hosted endpoint.');">
+        <label>Your name
+          <input type="text" name="name" required />
+        </label>
+        <label>Email
+          <input type="email" name="email" required />
+        </label>
+        <label>I'm interested in
+          <select name="interest">
+            <option>Donating</option>
+            <option>Volunteering</option>
+            <option>Bringing Freshman Impact to my school</option>
+            <option>Partnering / sponsoring</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label>Message
+          <textarea name="message" rows="5" required></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary">Send</button>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-hero {
+    background: linear-gradient(180deg, #faf7f2 0%, #f2ece1 100%);
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+  .page-hero h1 em { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--color-secondary); }
+  .value-list {
+    list-style: none;
+    padding: 0; margin: 0.5rem 0 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .value-list li { padding: 0.5rem 0; border-bottom: 1px dashed var(--color-line); }
+  .value-list li:last-child { border-bottom: 0; }
+  .value-list strong { color: var(--color-accent-ink); font-family: var(--font-sans); }
+  .foot-note { font-size: 0.8rem; color: var(--color-muted); font-style: italic; margin-top: 1rem; }
+
+  .contact {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .contact label {
+    display: grid;
+    gap: 0.35rem;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+  .contact input, .contact select, .contact textarea {
+    padding: 0.75rem 0.9rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-line);
+    background: #fff;
+    font: inherit;
+    color: var(--color-ink);
+  }
+  .contact button { justify-self: start; }
+</style>

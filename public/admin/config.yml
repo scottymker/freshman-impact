@@ -1,0 +1,62 @@
+# Decap CMS — staff content editor
+# Auth: GitHub (via GitHub OAuth or Netlify Identity bridge).
+# To enable on GitHub Pages, the simplest path is to front this repo with a
+# free Netlify site that provides Git Gateway auth, or to use the
+# "github" backend with a tiny OAuth proxy (see README for options).
+
+backend:
+  name: github
+  repo: scottymker/freshman-impact    # change to actual org/repo
+  branch: main
+  base_url: https://api.netlify.com   # placeholder OAuth proxy — replace
+  # Alternative: use backend: git-gateway via Netlify Identity (no proxy needed)
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: "stories"
+    label: "Stories & Rick's Corner"
+    folder: "src/content/stories"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Name", name: "name", widget: "string" }
+      - { label: "Role", name: "role", widget: "string" }
+      - { label: "Quote", name: "quote", widget: "text" }
+      - { label: "Photo", name: "photo", widget: "image", required: false }
+      - { label: "Feature on homepage?", name: "featured", widget: "boolean", default: false }
+      - { label: "Publish date", name: "publishDate", widget: "datetime" }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "schools"
+    label: "Partner schools"
+    folder: "src/content/schools"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Name", name: "name", widget: "string" }
+      - { label: "Town", name: "town", widget: "string" }
+      - { label: "Enrollment", name: "enrollment", widget: "number", required: false }
+      - { label: "Partner since (year)", name: "partnerSince", widget: "number", required: false }
+      - { label: "Summary", name: "summary", widget: "text" }
+      - { label: "Display order", name: "order", widget: "number", default: 0 }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "impact"
+    label: "Impact stats"
+    files:
+      - name: "stats"
+        label: "Homepage impact numbers"
+        file: "src/content/impact/stats.json"
+        fields:
+          - label: "Stats"
+            name: "stats"
+            widget: "list"
+            fields:
+              - { label: "Key", name: "id", widget: "string" }
+              - { label: "Label", name: "label", widget: "string" }
+              - { label: "Value", name: "value", widget: "string" }
+              - { label: "Suffix", name: "suffix", widget: "string", required: false }
+              - { label: "Internal note", name: "note", widget: "string", required: false }

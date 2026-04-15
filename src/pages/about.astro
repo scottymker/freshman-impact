@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="About — Freshman Impact" description="The story, mission, and people behind Freshman Impact / C.O.R.E. Inc.">
+  <section class="page-hero">
+    <div class="container container-narrow">
+      <p class="eyebrow">About</p>
+      <h1>Who we are, and <em>why this work</em>.</h1>
+      <p class="lead">Freshman Impact operates as C.O.R.E. Inc. &mdash; Community Organized Resources for Educating our youth &mdash; a South Dakota 501(c)(3) focused on reaching rural high schools the national orgs don't.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container container-narrow">
+      <h2>Our story</h2>
+      <p>Placeholder history. Write the origin story here: what prompted Rick to start Freshman Impact, the first school he walked into, the first conversation that proved this approach worked. Keep it concrete and specific.</p>
+      <p>Two or three paragraphs is enough. Link to a longer "annual report" PDF when there is one.</p>
+    </div>
+  </section>
+
+  <section id="board">
+    <div class="container">
+      <div class="section-heading"><h2>Board &amp; staff</h2></div>
+      <div class="grid grid-3">
+        {[1,2,3].map(i => (
+          <div class="card">
+            <div class="person-ph" aria-hidden="true">{i}</div>
+            <h3>Name Placeholder</h3>
+            <p class="role">Role / Title</p>
+            <p>One-sentence bio. Replace with real board members and staff once photos and bios are collected.</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="transparency">
+    <div class="container container-narrow">
+      <h2>Transparency</h2>
+      <ul class="trust-list">
+        <li>501(c)(3) &mdash; EIN <strong>00-0000000</strong> (placeholder)</li>
+        <li>Most recent Form 990 &mdash; <a href="#">PDF link placeholder</a></li>
+        <li>Annual report &mdash; <a href="#">PDF link placeholder</a></li>
+        <li>Candid / GuideStar profile &mdash; <a href="#">link placeholder</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container container-narrow">
+      <h2>Contact</h2>
+      <p>
+        <strong>Email:</strong> <a href="mailto:hello@freshmanimpact.net">hello@freshmanimpact.net</a><br />
+        <strong>Mailing address:</strong> Placeholder, SD<br />
+        <strong>Phone:</strong> (000) 000-0000
+      </p>
+      <p class="crisis">
+        If you or someone you know is in crisis, call or text <a href="tel:988"><strong>988</strong></a> for the Suicide &amp; Crisis Lifeline.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-hero {
+    background: linear-gradient(180deg, #faf7f2 0%, #f2ece1 100%);
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+  .page-hero h1 em { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--color-secondary); }
+  .person-ph {
+    aspect-ratio: 1 / 1;
+    background: var(--color-bg-alt);
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    width: 80px;
+    font-family: var(--font-sans);
+    font-size: 1.4rem;
+    color: var(--color-muted);
+    margin-bottom: 1rem;
+  }
+  .role {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-accent-ink);
+    margin-bottom: 0.5rem;
+  }
+  .trust-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+  .trust-list li { padding: 0.75rem 1rem; background: #fff; border: 1px solid var(--color-line); border-radius: var(--radius-sm); }
+  .crisis { margin-top: 2rem; padding: 1rem 1.25rem; background: var(--color-bg-alt); border-left: 4px solid var(--color-secondary); border-radius: 4px; }
+</style>

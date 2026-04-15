@@ -1,0 +1,80 @@
+---
+const actions = [
+  {
+    title: 'Donate',
+    body: 'A recurring monthly gift keeps programs running in schools we already serve.',
+    cta: 'Give now',
+    href: '/donate',
+    variant: 'primary',
+  },
+  {
+    title: 'Volunteer',
+    body: 'Event volunteers, classroom assistants, and travel support &mdash; there is a role for everyone.',
+    cta: 'Start volunteering',
+    href: '/get-involved#volunteer',
+    variant: 'secondary',
+  },
+  {
+    title: 'Partner',
+    body: 'Businesses and community groups can sponsor a school year or underwrite an event.',
+    cta: 'Become a partner',
+    href: '/get-involved#partner',
+    variant: 'plum',
+  },
+];
+---
+<section class="get-involved" aria-labelledby="gi-heading">
+  <div class="container">
+    <div class="section-heading">
+      <h2 id="gi-heading">Three ways to make ripples</h2>
+    </div>
+    <div class="gi-grid">
+      {actions.map(a => (
+        <div class={`gi-card gi-${a.variant}`}>
+          <h3>{a.title}</h3>
+          <p>{a.body}</p>
+          <a href={a.href} class="gi-link">{a.cta} <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .gi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+  .gi-card {
+    padding: 2rem 1.75rem;
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .gi-card h3 { margin: 0; }
+  .gi-card p { flex: 1; line-height: 1.5; }
+  .gi-link {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: 0.5rem;
+  }
+  .gi-primary {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+  .gi-primary .gi-link { color: var(--color-ink); }
+  .gi-secondary {
+    background: var(--color-horizon);
+    color: #fff;
+  }
+  .gi-secondary .gi-link { color: var(--color-accent); }
+  .gi-plum {
+    background: var(--color-secondary);
+    color: #fff;
+  }
+  .gi-plum .gi-link { color: var(--color-accent); }
+  @media (max-width: 860px) { .gi-grid { grid-template-columns: 1fr; } }
+</style>

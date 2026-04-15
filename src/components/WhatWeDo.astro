@@ -1,0 +1,63 @@
+---
+const pillars = [
+  {
+    eyebrow: 'In the schools',
+    title: 'Freshman-year programs',
+    body: "We run classroom sessions, small-group conversations, and one-on-one follow-ups in partner high schools across South Dakota &mdash; meeting students at the pivotal ninth-grade transition.",
+    href: '/our-work',
+    cta: 'See our programs',
+  },
+  {
+    eyebrow: "Rick's Corner",
+    title: 'Stories from the road',
+    body: 'Regular updates from our founder Rick on the kids, counselors, and communities shaping this work. Honest, unpolished, written from the driver\'s seat between school visits.',
+    href: '/impact#ricks-corner',
+    cta: 'Read the latest',
+  },
+  {
+    eyebrow: 'In the community',
+    title: 'Events, raffles &amp; rallies',
+    body: "Fundraisers, 5Ks, and community events that keep the lights on and get small towns engaged in the mental-health conversation.",
+    href: '/get-involved#events',
+    cta: 'See upcoming events',
+  },
+];
+---
+<section class="what" aria-labelledby="what-heading">
+  <div class="container">
+    <div class="section-heading">
+      <h2 id="what-heading">What we do</h2>
+      <a href="/our-work" class="section-link">All programs &rarr;</a>
+    </div>
+    <div class="grid grid-3">
+      {pillars.map(p => (
+        <article class="card pillar">
+          <p class="eyebrow">{p.eyebrow}</p>
+          <h3 set:html={p.title}></h3>
+          <p set:html={p.body}></p>
+          <a href={p.href} class="pillar-link">{p.cta} <span aria-hidden="true">&rarr;</span></a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-link {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--color-horizon);
+  }
+  .pillar { display: flex; flex-direction: column; }
+  .pillar h3 { margin-bottom: 0.5rem; }
+  .pillar p { color: var(--color-ink-2); flex: 1; }
+  .pillar-link {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--color-secondary);
+    margin-top: 1rem;
+  }
+  .pillar-link:hover { color: var(--color-horizon); }
+</style>

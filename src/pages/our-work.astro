@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import SchoolsMap from '../components/SchoolsMap.astro';
+---
+<Base title="Our Work — Freshman Impact" description="What Freshman Impact does in South Dakota schools: freshman-year programs, counselor partnerships, and follow-up support.">
+  <section class="page-hero">
+    <div class="container container-narrow">
+      <p class="eyebrow">Our Work</p>
+      <h1>Programs built around the <em>ninth-grade year</em>.</h1>
+      <p class="lead">Freshman year is the pivot point. A student who feels seen, connected, and heard during that first high-school year is dramatically less likely to fall into crisis later. Here's how we show up.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="grid grid-3">
+        <div class="card">
+          <p class="eyebrow">Step 1</p>
+          <h3>Classroom sessions</h3>
+          <p>In-person talks with every freshman in a partner school &mdash; honest, story-driven, no lecture.</p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">Step 2</p>
+          <h3>Small groups</h3>
+          <p>Follow-up conversations with students who want to keep talking, in coordination with the school counselor.</p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">Step 3</p>
+          <h3>One-on-one</h3>
+          <p>Direct support for kids who need it most, connected into local clinical resources when the situation calls for it.</p>
+        </div>
+      </div>
+      <p class="placeholder-note">This program description is a placeholder. Replace with Rick's actual curriculum, training certifications, and outcomes during discovery.</p>
+    </div>
+  </section>
+
+  <SchoolsMap />
+</Base>
+
+<style>
+  .page-hero {
+    background: linear-gradient(180deg, #faf7f2 0%, #f2ece1 100%);
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+  .page-hero h1 em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--color-secondary);
+  }
+  .placeholder-note {
+    margin-top: 2rem;
+    padding: 1rem 1.25rem;
+    background: #fff6e3;
+    border-left: 4px solid var(--color-accent);
+    border-radius: 4px;
+    font-size: 0.9rem;
+    color: var(--color-ink-2);
+  }
+</style>

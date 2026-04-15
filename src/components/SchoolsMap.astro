@@ -1,0 +1,107 @@
+---
+import { getCollection } from 'astro:content';
+const schools = (await getCollection('schools')).sort((a, b) => a.data.order - b.data.order);
+---
+<section class="map-sec" aria-labelledby="map-heading">
+  <div class="container">
+    <div class="section-heading">
+      <h2 id="map-heading">Where we serve</h2>
+      <a href="/our-work#schools" class="section-link">All partner schools &rarr;</a>
+    </div>
+
+    <div class="map-grid">
+      <div class="map-vis" aria-hidden="true">
+        <svg viewBox="0 0 600 400" width="100%" height="100%">
+          <rect width="600" height="400" fill="var(--color-bg-alt)" rx="12" />
+          <path
+            d="M60 60 L540 60 L540 340 L60 340 Z"
+            fill="#ece3d0"
+            stroke="var(--color-ink)"
+            stroke-width="2"
+            stroke-dasharray="4 6"
+          />
+          <text x="300" y="205" text-anchor="middle"
+            font-family="Space Grotesk, sans-serif" font-size="22"
+            fill="var(--color-ink-2)" font-weight="600">
+            South Dakota
+          </text>
+          <text x="300" y="230" text-anchor="middle"
+            font-family="Inter, sans-serif" font-size="12"
+            fill="var(--color-muted)">
+            Placeholder map — swap for a real SD outline with pins.
+          </text>
+          <g fill="var(--color-accent)" stroke="var(--color-ink)" stroke-width="1.5">
+            <circle cx="140" cy="140" r="7" />
+            <circle cx="200" cy="180" r="7" />
+            <circle cx="260" cy="120" r="7" />
+            <circle cx="310" cy="200" r="7" />
+            <circle cx="360" cy="160" r="7" />
+            <circle cx="420" cy="230" r="7" />
+            <circle cx="470" cy="150" r="7" />
+            <circle cx="180" cy="260" r="7" />
+            <circle cx="330" cy="290" r="7" />
+            <circle cx="400" cy="120" r="7" />
+            <circle cx="250" cy="280" r="7" />
+          </g>
+        </svg>
+      </div>
+
+      <ul class="school-list">
+        {schools.map(s => (
+          <li>
+            <span class="school-name">{s.data.name}</span>
+            <span class="school-town">{s.data.town}</span>
+          </li>
+        ))}
+        <li class="more-note">+ add more schools as partnerships grow</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .map-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .map-vis {
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .school-list {
+    list-style: none;
+    margin: 0; padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .school-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+  }
+  .school-name {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .school-town {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+  }
+  .more-note {
+    background: transparent !important;
+    border: 1px dashed var(--color-line) !important;
+    color: var(--color-muted);
+    font-style: italic;
+    justify-content: center !important;
+  }
+  @media (max-width: 900px) { .map-grid { grid-template-columns: 1fr; } }
+</style>
